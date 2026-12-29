@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京旅帖｜04.08 – 04.13</title>
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="plane" viewBox="0 0 24 24"><path d="m2 16 2-2 4 1 4-5-8-5 2-2 10 3 4-4q4-1 2 3l-4 4 3 10-2 2-5-8-5 4 1 4-2 2-2-5z"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path d="M2 20v-7q0-2 2-2h16q2 0 2 2v7M2 17h20M4 11V5h16v6M7 11V8h10v3M12 8v3"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="3"/><path d="M9 6V3h6v3M9 10v7m6-7v7M8 21v1m8-1v1"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></symbol>
+</svg>
+<div class="hero">
+<header>
+<a class="brand" href="#top"><svg viewBox="0 0 60 50"><circle cx="37" cy="15" r="10" fill="currentColor" stroke="none"/><path d="M1 36Q16 30 25 13L31 13Q42 30 59 36M17 25l7-3 4 3 4-4 6 4M9 39h42M18 44h24"/></svg>東京旅帖</a>
+<nav id="nav"><a href="#plan">每日行程</a><a href="#flight">航班資訊</a><a href="#stay">住宿安排</a><a href="#guide">旅行指南</a></nav>
+<button class="pack" onclick="packing.showModal()"><svg><use href="#bag"/></svg>行前清單</button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單">☰</button>
+</header>
+<div class="intro">
+<div class="eyebrow">春 日 東 京 ・ 六 天 五 夜</div>
+<h1>TOKYO</h1>
+<div class="date">04.08 <i></i> 04.13 <span>台北 <svg><use href="#plane"/></svg> 東京</span></div>
+<a class="cta" href="#plan">探索行程 <b>↓</b></a>
+</div>
+<div class="glass">
+<a href="#flight"><svg><use href="#plane"/></svg><div>去程航班　04.08<strong>GK012 <small>台北 → 東京</small></strong></div></a>
+<a href="#flight"><svg style="transform:rotate(90deg)"><use href="#plane"/></svg><div>回程航班　04.13<strong>MM627 <small>東京 → 台北</small></strong></div></a>
+<a href="#stay"><svg><use href="#bed"/></svg><div>住宿安排　5 晚<strong id="hotel"></strong></div></a>
+</div>
+</div>
+<main>
+<section id="plan">
+<div class="label">ITINERARY</div><h2>每日行程</h2>
+<div id="tabs"></div>
+<article><div id="photo" role="img"></div>
+<div class="story"><div class="row"><span id="meta"></span><button onclick="editDay()"><svg><use href="#edit"/></svg>編輯行程</button></div>
+<h3 id="headline"></h3><div id="stops"></div></div></article>
+</section>
+<div class="tint">
+<section id="flight">
+<div class="label">FLIGHTS & STAY</div><h2>航班與住宿</h2>
+<div class="cards">
+<div><div class="row">04.08　日本捷星<a href="https://www.jetstar.com/tw/zh/home" target="_blank" rel="noopener">官網 ↗</a></div><h3>GK012</h3>台北桃園 TPE → 東京成田 NRT<p id="outbound"></p></div>
+<div><div class="row">04.13　樂桃航空<a href="https://www.flypeach.com/tw" target="_blank" rel="noopener">官網 ↗</a></div><h3>MM627</h3>東京成田 NRT → 台北桃園 TPE<p id="inbound"></p></div>
+<div id="stay"><div class="row">04.08 – 04.13　住宿<a id="map" target="_blank" rel="noopener">地圖 ↗</a></div><h3 id="nameStay"></h3><div id="address"></div><p id="memo"></p></div>
+</div>
+<p>請依電子機票確認當地時間、航廈與行李額度，並留意回程抵台日期是否為 4/14。</p>
+<button class="solid" onclick="editInfo()">編輯航班與住宿</button>
+</section></div>
+<section id="guide">
+<div class="label">TRAVEL GUIDE</div><h2>旅行指南</h2>
+<div id="links"></div>
+</section>
+</main>
+<footer><a href="#top">東京旅帖　↑</a><button onclick="downloadData()">匯出行程資料 ↓</button><p id="status" role="status"></p></footer>
+<dialog id="packing"><button class="close" onclick="packing.close()" aria-label="關閉">×</button><h3>行前清單</h3><div id="items"></div><p id="count"></p></dialog>
+<dialog id="editor"><form id="form"><button type="button" class="close" onclick="editor.close()" aria-label="關閉">×</button><h3 id="titleEdit"></h3><div id="fields"></div><p>儲存在此瀏覽器。要更新網站，請從頁尾匯出 data.js 並替換原檔。請勿公開訂位代碼或證件資料。</p><button class="solid">儲存變更</button></form></dialog>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
